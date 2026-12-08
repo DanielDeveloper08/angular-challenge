@@ -1,0 +1,46 @@
+<section aria-labelledby="titulo-movimientos">
+  <h2 id="titulo-movimientos">Movimientos recientes</h2>
+  <p id="ayuda-movimientos" class="instrucciones">
+    Cada columna tiene un filtro bajo su encabezado. Pulse Enter sobre un encabezado para ordenar. Use la
+    barra espaciadora para seleccionar filas; la exportación incluye solo las filas seleccionadas o, si no
+    hay ninguna, todas las filas filtradas.
+  </p>
+
+  <div class="barra-herramientas" role="group" aria-label="Acciones de la tabla de movimientos">
+    <div>
+      <label class="form-label" for="busqueda-movimientos">Buscar en todas las columnas</label>
+      <input
+        id="busqueda-movimientos"
+        class="form-control"
+        type="search"
+        autocomplete="off"
+        [value]="busqueda()"
+        (input)="buscar($any($event.target).value)"
+        aria-describedby="conteo-movimientos"
+      />
+    </div>
+    <button type="button" class="btn btn-primary" (click)="exportar()">
+      Exportar CSV ({{ seleccionados() > 0 ? seleccionados() + ' seleccionados' : 'filas filtradas' }})
+    </button>
+    <button type="button" class="btn btn-outline-primary" (click)="limpiar()">Limpiar filtros</button>
+  </div>
+
+  <p id="conteo-movimientos" data-testid="conteo">
+    Mostrando {{ visibles() }} de {{ filas().length }} movimientos. Seleccionados: {{ seleccionados() }}.
+  </p>
+
+  <ag-grid-angular
+    class="ag-theme-quartz grilla"
+    style="display: block; width: 100%; height: 560px"
+    appGridA11y="titulo-movimientos"
+    descripcionId="ayuda-movimientos"
+    [gridOptions]="opciones"
+    [rowData]="filas()"
+    [columnDefs]="columnas"
+    [defaultColDef]="columnaPorDefecto"
+    [quickFilterText]="busqueda()"
+    (gridReady)="alListo($event)"
+    (filterChanged)="alFiltrar()"
+    (selectionChanged)="alSeleccionar()"
+  />
+</section>

@@ -1,0 +1,19 @@
+export function crearAleatorio(semilla: number): () => number {
+  let a = semilla >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function elegir<T>(aleatorio: () => number, opciones: readonly T[]): T {
+  return opciones[Math.floor(aleatorio() * opciones.length)];
+}
+
+export function entre(aleatorio: () => number, min: number, max: number, decimales = 2): number {
+  const factor = 10 ** decimales;
+  return Math.round((min + aleatorio() * (max - min)) * factor) / factor;
+}

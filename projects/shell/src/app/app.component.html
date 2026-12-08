@@ -1,0 +1,71 @@
+<a class="saltar-enlace" href="#contenido" (click)="saltarAlContenido($event)">Saltar al contenido principal</a>
+
+<header class="encabezado">
+  <nav class="navbar navbar-expand-lg" aria-label="Navegación principal">
+    <div class="container-fluid">
+      <a class="navbar-brand marca" routerLink="/">{{ nombreApp }}</a>
+
+      <button
+        type="button"
+        class="btn btn-outline-light d-lg-none"
+        aria-controls="menu-principal"
+        [attr.aria-expanded]="menuAbierto()"
+        (click)="alternarMenu()"
+      >
+        {{ menuAbierto() ? 'Cerrar menú' : 'Abrir menú' }}
+      </button>
+
+      <div id="menu-principal" class="collapse navbar-collapse" [class.show]="menuAbierto()">
+        <ul class="navbar-nav me-auto">
+          @for (enlace of enlaces; track enlace.ruta) {
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                [routerLink]="enlace.ruta"
+                routerLinkActive="activo"
+                ariaCurrentWhenActive="page"
+                [routerLinkActiveOptions]="{ exact: enlace.exacto }"
+                >{{ enlace.texto }}</a
+              >
+            </li>
+          }
+        </ul>
+        <button
+          type="button"
+          class="btn btn-outline-light"
+          [attr.aria-pressed]="tema.altoContraste()"
+          (click)="tema.alternar()"
+        >
+          Alto contraste: {{ tema.altoContraste() ? 'activado' : 'desactivado' }}
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<nav class="container-fluid migas" aria-label="Ruta de navegación">
+  <ol class="breadcrumb mb-0">
+    <li class="breadcrumb-item"><a routerLink="/">Inicio</a></li>
+    @if (paginaActual() !== 'Inicio') {
+      <li class="breadcrumb-item active" aria-current="page">{{ paginaActual() }}</li>
+    }
+  </ol>
+</nav>
+
+<main id="contenido" class="container-fluid py-4" tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer class="pie container-fluid py-3">
+  <p class="mb-0">
+    © {{ anio }} {{ nombreApp }}. Todos los datos mostrados son sintéticos y de demostración.
+    <a routerLink="/accesibilidad">Declaración de accesibilidad</a>.
+  </p>
+</footer>
+
+<div class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-testid="region-viva">
+  {{ anunciador.mensajeDiscreto() }}
+</div>
+<div class="visually-hidden" role="alert" aria-live="assertive" aria-atomic="true">
+  {{ anunciador.mensajeAsertivo() }}
+</div>

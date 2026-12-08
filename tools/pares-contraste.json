@@ -1,0 +1,161 @@
+{
+  "descripcion": "Pares texto/fondo del tema (projects/shared/styles/tema-accesible.scss). Mantener sincronizado.",
+  "minimoTextoNormal": 7,
+  "pares": [
+    {
+      "nombre": "Texto principal",
+      "texto": "#1a1a1a",
+      "fondo": "#ffffff"
+    },
+    {
+      "nombre": "Texto secundario",
+      "texto": "#3d3d3d",
+      "fondo": "#ffffff"
+    },
+    {
+      "nombre": "Texto sobre fondo suave",
+      "texto": "#1a1a1a",
+      "fondo": "#f2f4f7"
+    },
+    {
+      "nombre": "Enlace",
+      "texto": "#0b3d91",
+      "fondo": "#ffffff"
+    },
+    {
+      "nombre": "Botón primario",
+      "texto": "#ffffff",
+      "fondo": "#0b3d91"
+    },
+    {
+      "nombre": "Éxito",
+      "texto": "#14532d",
+      "fondo": "#ffffff"
+    },
+    {
+      "nombre": "Alerta",
+      "texto": "#6b3a00",
+      "fondo": "#ffffff"
+    },
+    {
+      "nombre": "Error",
+      "texto": "#8b0000",
+      "fondo": "#ffffff"
+    },
+    {
+      "nombre": "Alto contraste: texto",
+      "texto": "#ffffff",
+      "fondo": "#000000"
+    },
+    {
+      "nombre": "Alto contraste: enlace",
+      "texto": "#ffe94d",
+      "fondo": "#000000"
+    },
+    {
+      "nombre": "Alto contraste: botón",
+      "texto": "#000000",
+      "fondo": "#ffe94d"
+    },
+    {
+      "nombre": "Alto contraste: éxito",
+      "texto": "#7dff9b",
+      "fondo": "#000000"
+    },
+    {
+      "nombre": "Alto contraste: error",
+      "texto": "#ff9e9e",
+      "fondo": "#000000"
+    },
+    {
+      "nombre": "Fila seleccionada",
+      "texto": "#1a1a1a",
+      "fondo": "#dce7fb"
+    },
+    {
+      "nombre": "Fila en riesgo",
+      "texto": "#1a1a1a",
+      "fondo": "#fdecea"
+    },
+    {
+      "nombre": "Insignia procesado",
+      "texto": "#14532d",
+      "fondo": "#e6f4ea"
+    },
+    {
+      "nombre": "Insignia pendiente",
+      "texto": "#6b3a00",
+      "fondo": "#fff4e0"
+    },
+    {
+      "nombre": "Insignia rechazado",
+      "texto": "#8b0000",
+      "fondo": "#fdecea"
+    },
+    {
+      "nombre": "Alto contraste: selección",
+      "texto": "#ffffff",
+      "fondo": "#33300a"
+    },
+    {
+      "nombre": "Alto contraste: riesgo",
+      "texto": "#ffffff",
+      "fondo": "#3d0000"
+    },
+    {
+      "nombre": "Alto contraste: procesado",
+      "texto": "#7dff9b",
+      "fondo": "#002b0c"
+    },
+    {
+      "nombre": "Alto contraste: pendiente",
+      "texto": "#ffd27d",
+      "fondo": "#332000"
+    },
+    {
+      "nombre": "Alto contraste: rechazado",
+      "texto": "#ff9e9e",
+      "fondo": "#3d0000"
+    },
+    {
+      "nombre": "Gráfico serie 0",
+      "texto": "#0b3d91",
+      "fondo": "#ffffff"
+    },
+    {
+      "nombre": "Gráfico serie 1",
+      "texto": "#7a2e00",
+      "fondo": "#ffffff"
+    },
+    {
+      "nombre": "Gráfico serie 2",
+      "texto": "#14532d",
+      "fondo": "#ffffff"
+    },
+    {
+      "nombre": "Gráfico serie 3",
+      "texto": "#4a148c",
+      "fondo": "#ffffff"
+    },
+    {
+      "nombre": "Alto contraste: serie 0",
+      "texto": "#8ab4ff",
+      "fondo": "#000000"
+    },
+    {
+      "nombre": "Alto contraste: serie 1",
+      "texto": "#ffb27d",
+      "fondo": "#000000"
+    },
+    {
+      "nombre": "Alto contraste: serie 2",
+      "texto": "#7dff9b",
+      "fondo": "#000000"
+    },
+    {
+      "nombre": "Alto contraste: serie 3",
+      "texto": "#e0a3ff",
+      "fondo": "#000000"
+    }
+  ]
+}

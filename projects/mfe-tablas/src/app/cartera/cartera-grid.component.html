@@ -1,0 +1,99 @@
+<section aria-labelledby="titulo-cartera">
+  <h2 id="titulo-cartera">Cartera por agencia y producto</h2>
+  <p id="ayuda-cartera" class="instrucciones">
+    Tabla de {{ formatearNumero(filas().length) }} filas sintéticas con desplazamiento virtual. Pulse la barra
+    espaciadora o Enter sobre una fila para ver su detalle. Las filas con morosidad superior al 5 % se resaltan
+    y se indican como riesgo «Alto» en su propia columna.
+  </p>
+
+  <div class="barra-herramientas">
+    <div>
+      <label class="form-label" for="filtro-region">Región</label>
+      <select
+        id="filtro-region"
+        class="form-select"
+        [value]="region()"
+        (change)="cambiarRegion($any($event.target).value)"
+      >
+        <option value="">Todas las regiones</option>
+        @for (r of regiones; track r) {
+          <option [value]="r">{{ r }}</option>
+        }
+      </select>
+    </div>
+    <div class="form-check d-flex align-items-center gap-2">
+      <input
+        id="solo-riesgo"
+        class="form-check-input mt-0"
+        type="checkbox"
+        [checked]="soloRiesgo()"
+        (change)="cambiarSoloRiesgo($any($event.target).checked)"
+      />
+      <label class="form-check-label d-flex align-items-center" for="solo-riesgo">Solo riesgo alto</label>
+    </div>
+    <fieldset class="border rounded px-3 pb-2">
+      <legend class="float-none w-auto px-1 fs-6 fw-semibold mb-0">Columnas visibles</legend>
+      <div class="d-flex flex-wrap gap-3">
+        @for (c of columnasOpcionales(); track c.id) {
+          <div class="form-check d-flex align-items-center gap-2">
+            <input
+              class="form-check-input mt-0"
+              type="checkbox"
+              [id]="'col-' + c.id"
+              [checked]="c.visible"
+              (change)="cambiarVisibilidad(c.id, $any($event.target).checked)"
+            />
+            <label class="form-check-label d-flex align-items-center" [for]="'col-' + c.id">{{ c.texto }}</label>
+          </div>
+        }
+      </div>
+    </fieldset>
+  </div>
+
+  <p data-testid="conteo">Mostrando {{ formatearNumero(visibles()) }} de {{ formatearNumero(filas().length) }} filas.</p>
+
+  <ag-grid-angular
+    class="ag-theme-quartz grilla"
+    style="display: block; width: 100%; height: 560px"
+    appGridA11y="titulo-cartera"
+    descripcionId="ayuda-cartera"
+    [gridOptions]="opciones"
+    [rowData]="filas()"
+    [columnDefs]="columnas"
+    [defaultColDef]="columnaPorDefecto"
+    (gridReady)="alListo($event)"
+    (filterChanged)="alFiltrar()"
+    (selectionChanged)="alSeleccionar()"
+  />
+
+  <section class="mt-4" aria-labelledby="titulo-detalle" data-testid="detalle">
+    <h3 id="titulo-detalle" class="h4">
+      Detalle de agencia{{ seleccion() ? ': ' + seleccion()!.agencia : '' }}
+    </h3>
+    @if (seleccion(); as s) {
+      <table class="table table-striped">
+        <caption>Productos de {{ s.agencia }} (región {{ s.region }})</caption>
+        <thead>
+          <tr>
+            <th scope="col">Producto</th>
+            <th scope="col" class="text-end">Clientes</th>
+            <th scope="col" class="text-end">Saldo</th>
+            <th scope="col" class="text-end">Morosidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (d of detalle(); track d.id) {
+            <tr>
+              <th scope="row">{{ d.producto }}</th>
+              <td class="text-end">{{ formatearNumero(d.clientes) }}</td>
+              <td class="text-end">{{ formatearMoneda(d.saldo) }}</td>
+              <td class="text-end">{{ formatearPorcentaje(d.morosidad) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else {
+      <p>Seleccione una fila de la tabla para ver todos los productos de esa agencia.</p>
+    }
+  </section>
+</section>

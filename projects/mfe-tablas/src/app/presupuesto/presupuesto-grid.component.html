@@ -1,0 +1,44 @@
+<section aria-labelledby="titulo-presupuesto">
+  <h2 id="titulo-presupuesto">Presupuesto operativo</h2>
+  <p id="ayuda-presupuesto" class="instrucciones">
+    Las columnas marcadas como editables se modifican con Enter o F2; confirme con Enter o cancele con Escape.
+    Los montos deben ser números entre 0 y 100 millones. La última fila muestra los totales.
+  </p>
+
+  <dl class="resumen-cifras" aria-label="Resumen del presupuesto">
+    <div>
+      <dt>Presupuestado</dt>
+      <dd data-testid="total-presupuestado">{{ formatearMoneda(resumen().presupuestado) }}</dd>
+    </div>
+    <div>
+      <dt>Ejecutado</dt>
+      <dd data-testid="total-ejecutado">{{ formatearMoneda(resumen().ejecutado) }}</dd>
+    </div>
+    <div>
+      <dt>Ejecución</dt>
+      <dd>{{ formatearPorcentaje(resumen().porcentajeEjecucion) }}</dd>
+    </div>
+  </dl>
+
+  <div class="barra-herramientas" role="group" aria-label="Historial de cambios">
+    <button type="button" class="btn btn-outline-primary" [disabled]="!puedeDeshacer()" (click)="deshacer()">
+      Deshacer último cambio
+    </button>
+    <button type="button" class="btn btn-outline-primary" [disabled]="!puedeRehacer()" (click)="rehacer()">
+      Rehacer cambio
+    </button>
+  </div>
+
+  <ag-grid-angular
+    class="ag-theme-quartz grilla"
+    style="display: block; width: 100%; height: 640px"
+    appGridA11y="titulo-presupuesto"
+    descripcionId="ayuda-presupuesto"
+    [gridOptions]="opciones"
+    [rowData]="partidas"
+    [columnDefs]="columnas"
+    [defaultColDef]="columnaPorDefecto"
+    (gridReady)="alListo($event)"
+    (cellValueChanged)="alCambiarValor($event)"
+  />
+</section>

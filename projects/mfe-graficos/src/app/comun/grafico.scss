@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--ac-texto);
+  font-size: 15px;
+  overflow: visible;
+}
+
+:host ::ng-deep {
+  .serie-0 { fill: var(--ac-grafico-0); stroke: var(--ac-grafico-0); }
+  .serie-1 { fill: var(--ac-grafico-1); stroke: var(--ac-grafico-1); }
+  .serie-2 { fill: var(--ac-grafico-2); stroke: var(--ac-grafico-2); }
+  .serie-3 { fill: var(--ac-grafico-3); stroke: var(--ac-grafico-3); }
+
+  .linea { fill: none; stroke-width: 3; }
+  .marcador { stroke: var(--ac-fondo); stroke-width: 2; }
+  .etiqueta-valor, .tick text, .texto-eje { fill: var(--ac-texto); }
+  .tick text { font-size: 16px; }
+  .texto-eje { font-size: 15px; }
+  .tick line, .domain { stroke: var(--ac-borde); }
+  .rejilla line { stroke: var(--ac-borde); stroke-opacity: 0.35; }
+  .rejilla .domain { display: none; }
+  .sector { stroke: var(--ac-fondo); stroke-width: 3; }
+}
