@@ -7,6 +7,8 @@ todo con pruebas en Jasmine.
 
 Por ahora los datos son quemados (sintéticos, nada real). Más adelante la idea es conectarlo a una API.
 
+**Demo:** https://danieldeveloper08.github.io/angular-challenge/
+
 ## Cómo está organizado
 
 ```
@@ -45,6 +47,22 @@ npm test               # corre todas las pruebas en Chrome headless
 npm run build          # build de producción con Gulp
 npm run a11y:contraste # revisa que los colores cumplan 7:1
 ```
+
+## Despliegue
+
+El sitio se publica en GitHub Pages con un workflow de GitHub Actions (`.github/workflows/pages.yml`)
+cada vez que hago push a `main`. Como Pages solo sirve archivos estáticos, los tres proyectos se
+publican en el mismo sitio:
+
+| App | URL |
+|---|---|
+| Shell | https://danieldeveloper08.github.io/angular-challenge/ |
+| mfe-tablas | https://danieldeveloper08.github.io/angular-challenge/mfe-tablas/ |
+| mfe-graficos | https://danieldeveloper08.github.io/angular-challenge/mfe-graficos/ |
+
+La tarea `npx gulp pages` compila todo con el `base-href` correcto, genera el `mf.manifest.json`
+apuntando a los remotos publicados, junta todo en `dist/pages` y crea un `404.html` para que
+funcionen las rutas del SPA al recargar.
 
 ## Pruebas
 

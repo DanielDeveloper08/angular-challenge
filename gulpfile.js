@@ -75,6 +75,44 @@ const test = series(
   ),
 );
 
+const BASE_PAGES = (process.env.PAGES_BASE || '/angular-challenge/').replace(/\/?$/, '/');
+const URL_PAGES = (process.env.PAGES_URL || 'https://danieldeveloper08.github.io/angular-challenge').replace(/\/$/, '');
+const DIST_PAGES = 'dist/pages';
+
+const configurarPages = tarea('pages:configurar', async () => {
+  for (const r of REMOTOS) process.env[r.env] = `${URL_PAGES}/${r.proyecto}`;
+});
+
+const buildRemotosPages = parallel(
+  ...REMOTOS.map((r) =>
+    tarea(`pages:build:${r.proyecto}`, () => ng(['build', r.proyecto, `--base-href=${BASE_PAGES}${r.proyecto}/`])),
+  ),
+);
+const buildShellPages = tarea('pages:build:shell', () => ng(['build', 'shell', `--base-href=${BASE_PAGES}`]));
+
+const ensamblarPages = parallel(
+  tarea('pages:copiar:shell', () => src('dist/shell/**/*').pipe(dest(DIST_PAGES))),
+  ...REMOTOS.map((r) =>
+    tarea(`pages:copiar:${r.proyecto}`, () => src(`dist/${r.proyecto}/**/*`).pipe(dest(`${DIST_PAGES}/${r.proyecto}`))),
+  ),
+);
+
+const finalizarPages = tarea('pages:finalizar', async () => {
+  fs.copyFileSync(path.join(__dirname, DIST_PAGES, 'index.html'), path.join(__dirname, DIST_PAGES, '404.html'));
+  fs.writeFileSync(path.join(__dirname, DIST_PAGES, '.nojekyll'), '');
+  console.log(`Sitio listo en ${DIST_PAGES} para ${URL_PAGES}/`);
+});
+
+exports.pages = series(
+  limpiar,
+  contraste,
+  configurarPages,
+  buildRemotosPages,
+  buildShellPages,
+  manifiesto,
+  ensamblarPages,
+  finalizarPages,
+);
 exports.limpiar = limpiar;
 exports.contraste = contraste;
 exports.manifiesto = manifiesto;
